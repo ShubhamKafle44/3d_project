@@ -31,7 +31,7 @@ def main():
     detector_name = "yolo26m"
 
     # Other targets: "POSITION", "ROTATION", "POSE", "LIGHTING", "TEXTURE"
-    property = "TEXTURE"
+    property = "POSITION"
 
     # Allow long runs to be started with an epoch override.
     if len(sys.argv) > 1:
@@ -75,11 +75,11 @@ def main():
 
 
     # FOR TEXTURE searches
-    texture_attack_target = "car"
+    texture_attack_target = "shirt"
 
     #DEFINE MODELS
-    model = "Car"
-    environment = "none"
+    model = "car"
+    environment = "road"
 
     #CLASSIFIER
     detector_target = "car"

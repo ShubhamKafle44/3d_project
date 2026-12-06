@@ -1,108 +1,145 @@
-# Blender 5.3.0 MTL File: 'Untitled.blend'
+# Blender 5.3.0 MTL File: 'None'
 # www.blender.org
 
-newmtl Blink_left
-Ka 1.000000 1.000000 1.000000
+newmtl Blink_left.003
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
 map_Kd Mesh_Base_Color.PNG
-map_Ns Mesh_Roughness.PNG
-map_refl Mesh_Metallic.PNG
+map_Pm Mesh_Metallic.PNG
+map_Pr Mesh_Roughness.PNG
 map_Bump -bm 1.000000 Mesh_Normal_DirectX.PNG
 
-newmtl Blink_right
-Ka 1.000000 1.000000 1.000000
+newmtl Blink_right.003
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
 map_Kd Mesh_Base_Color.PNG
-map_Ns Mesh_Roughness.PNG
-map_refl Mesh_Metallic.PNG
+map_Pm Mesh_Metallic.PNG
+map_Pr Mesh_Roughness.PNG
 map_Bump -bm 1.000000 Mesh_Normal_DirectX.PNG
 
-newmtl Body
-Ka 1.000000 1.000000 1.000000
+newmtl Body.003
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
 map_Kd Mesh_Base_Color.PNG
-map_Ns Mesh_Roughness.PNG
-map_refl Mesh_Metallic.PNG
+map_Pm Mesh_Metallic.PNG
+map_Pr Mesh_Roughness.PNG
 map_Bump -bm 1.000000 Mesh_Normal_DirectX.PNG
 
-newmtl Fog_light
-Ka 1.000000 1.000000 1.000000
+newmtl Fog_light.003
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
 map_Kd Mesh_Base_Color.PNG
-map_Ns Mesh_Roughness.PNG
-map_refl Mesh_Metallic.PNG
+map_Pm Mesh_Metallic.PNG
+map_Pr Mesh_Roughness.PNG
 map_Bump -bm 1.000000 Mesh_Normal_DirectX.PNG
 
-newmtl Lights_front
-Ka 1.000000 1.000000 1.000000
+newmtl Lights_front.003
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
 map_Kd Mesh_Base_Color.PNG
-map_Ns Mesh_Roughness.PNG
-map_refl Mesh_Metallic.PNG
+map_Pm Mesh_Metallic.PNG
+map_Pr Mesh_Roughness.PNG
 map_Bump -bm 1.000000 Mesh_Normal_DirectX.PNG
 
-newmtl Lights_front_high
-Ka 1.000000 1.000000 1.000000
+newmtl Lights_front_high.003
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
 map_Kd Mesh_Base_Color.PNG
-map_Ns Mesh_Roughness.PNG
-map_refl Mesh_Metallic.PNG
+map_Pm Mesh_Metallic.PNG
+map_Pr Mesh_Roughness.PNG
 map_Bump -bm 1.000000 Mesh_Normal_DirectX.PNG
 
-newmtl Reverse_light
-Ka 1.000000 1.000000 1.000000
+newmtl Reverse_light.003
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
 map_Kd Mesh_Base_Color.PNG
-map_Ns Mesh_Roughness.PNG
-map_refl Mesh_Metallic.PNG
+map_Pm Mesh_Metallic.PNG
+map_Pr Mesh_Roughness.PNG
 map_Bump -bm 1.000000 Mesh_Normal_DirectX.PNG
 
-newmtl TailLights
-Ka 1.000000 1.000000 1.000000
+newmtl TailLights.003
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
 map_Kd Mesh_Base_Color.PNG
-map_Ns Mesh_Roughness.PNG
-map_refl Mesh_Metallic.PNG
+map_Pm Mesh_Metallic.PNG
+map_Pr Mesh_Roughness.PNG
 map_Bump -bm 1.000000 Mesh_Normal_DirectX.PNG
 
-newmtl glass
-Ns 774.400024
-Ka 1.000000 1.000000 1.000000
+newmtl glass.003
 Kd 0.019382 0.036889 0.054480
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+Pr 0.120000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000

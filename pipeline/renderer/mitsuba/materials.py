@@ -24,7 +24,12 @@ def read_materials(obj_path: Path) -> dict:
         if p.is_file():
             return p
         p = (base / words[-1]).resolve()
-        return p if p.is_file() else None
+        if p.is_file():
+            return p
+        # Some exports keep textures beside the MTL but leave an old
+        # subfolder prefix (for example, ``textures/albedo.png``).
+        sibling = (base / Path(words[-1]).name).resolve()
+        return sibling if sibling.is_file() else None
 
     materials, current = {}, None
     for mtl_file in mtl_files:
@@ -101,7 +106,15 @@ def texture_bsdf(info: dict, temp_dir: Path) -> dict:
         size = None
 
     opacity = float(info.get("opacity", 1.0))
-    if info.get("alpha"):
+    # Blender exports sometimes point map_d at the same RGBA image as map_Kd.
+    # Its alpha channel is already handled above; converting that color image
+    # to grayscale incorrectly turns dark fabric into transparent fabric.
+    same_diffuse_and_alpha = (
+        info.get("kd") is not None
+        and info.get("alpha") is not None
+        and Path(info["kd"]).resolve() == Path(info["alpha"]).resolve()
+    )
+    if info.get("alpha") and not same_diffuse_and_alpha:
         with Image.open(info["alpha"]) as image:
             opacity_map = image.convert("L")
         if size and opacity_map.size != size:
@@ -129,18 +142,24 @@ def texture_bsdf(info: dict, temp_dir: Path) -> dict:
 
 
 def glass_bsdf(info: dict) -> dict:
-    """Build a thin glass BSDF, using the material's diffuse map as its tint."""
-    transmittance = (
-        {"type": "bitmap", "filename": str(info["kd"])}
-        if info.get("kd")
-        else {"type": "rgb", "value": info.get("color", [1.0, 1.0, 1.0])}
-    )
-    return {
+    """Build thin glass, using an explicit diffuse map as tint when available."""
+    bsdf = {
         "type": "thindielectric",
         "int_ior": 1.52,
         "ext_ior": 1.000277,
-        "specular_transmittance": transmittance,
+        # This asset is used for a detector render where clear visibility
+        # through the windows matters more than environment reflections.
+        "specular_reflectance": {"type": "rgb", "value": [0.0, 0.0, 0.0]},
     }
+    # MTL Kd is a surface/base color, not a transmission map. The car's glass
+    # Kd is nearly black; using it as specular_transmittance makes clear glass
+    # look opaque. Let Mitsuba's neutral default transmission apply unless an
+    # actual texture map was supplied for the glass material.
+    if info.get("kd"):
+        bsdf["specular_transmittance"] = {
+            "type": "bitmap", "filename": str(info["kd"])
+        }
+    return bsdf
 
 
 def material_bsdf(name: str, info: dict, temp_dir: Path) -> dict:

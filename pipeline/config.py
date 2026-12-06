@@ -25,10 +25,11 @@ DETECTOR_CONFIDENCE_THRESHOLD = 0.05
 BACKGROUND_PATH = "assets/3D_ENVIRONMENTS/studio/environment.obj"
 
 
+
 # --------------------------------------------------------------------------
 # Rendering
 # --------------------------------------------------------------------------
-MITSUBA_SPP = 64
+MITSUBA_SPP = 256
 
 TEXTURE_ATTACK_RESOLUTION = 256
 TEXTURE_ATTACK_NOISE_STD = 0.30
@@ -76,7 +77,7 @@ DEFAULT_MATERIAL_COLORS = {
 # Adversarial search
 # --------------------------------------------------------------------------
 SEARCH = {
-    "epochs": 100,
+    "epochs": 10,
     "success_threshold": 0.05,      
     "gradient_learning_rate": 0.01,
     "gradient_validate_every": 1,
@@ -92,6 +93,6 @@ PROPERTY_BOUNDS = {
 # Keep optimized point-light positions in a useful region around the subject.
 LIGHT_POSITION_BOUNDS = ((-8.0, 8.0), (0.5, 10.0), (-8.0, 8.0))
 
-POSITION_COLLISION_CLEARANCE = 0.03
+POSITION_COLLISION_CLEARANCE = 0.01
 
 POSITION_FRAME_MARGIN_PX = 1
