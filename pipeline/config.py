@@ -48,6 +48,8 @@ CAMERA = {
     "target": (0.0, 0.9, 0.0),
     "fov": 45.0,
 }
+# Extra framing around the subject when the camera auto-fits a model.
+CAMERA_FRAME_MARGIN = 2.5
 
 LIGHT = {
     "intensity": 30.0,
@@ -80,7 +82,7 @@ DEFAULT_MATERIAL_COLORS = {
 SEARCH = {
     "epochs": 10,
     "success_threshold": 0.05,      
-    "gradient_learning_rate": 0.01,
+    "gradient_learning_rate": 1.0,
     "gradient_validate_every": 1,
     "gradient_snapshot_every": 10,
 }

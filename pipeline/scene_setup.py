@@ -100,7 +100,9 @@ def _camera_for_model(parts: dict[str, str]) -> dict:
     radius = float(np.linalg.norm(upper - lower) / 2.0)
     half_fov = np.radians(float(camera["fov"]) / 2.0)
     camera["target"] = tuple(float(value) for value in center)
-    camera["distance"] = max(radius / np.sin(half_fov) * 1.15, 0.1)
+    camera["distance"] = max(
+        radius / np.sin(half_fov) * config.CAMERA_FRAME_MARGIN, 0.1
+    )
     return camera
 
 

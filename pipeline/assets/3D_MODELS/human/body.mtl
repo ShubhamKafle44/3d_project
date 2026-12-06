@@ -1,13 +1,18 @@
-# Blender 5.2.2 LTS MTL File: 'None'
+# Blender 5.3.0 MTL File: 'None'
 # www.blender.org
 
-newmtl Ch01_body
-Ka 1.000000 1.000000 1.000000
+newmtl Ch01_body.006
 Ks 1.000000 1.000000 1.000000
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 illum 2
-map_Kd textures/Ch01_1001_Diffuse.png
-map_Ns textures/Ch01_1001_Glossiness.png
-map_d textures/Ch01_1001_Diffuse.png
-map_Bump -bm 1.000000 textures/Ch01_1001_Normal.png
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd Ch01_1001_Diffuse.png
+map_Pr Ch01_1001_Glossiness.png
+map_d Ch01_1001_Diffuse.png
+map_Bump -bm 1.000000 Ch01_1001_Normal.png
