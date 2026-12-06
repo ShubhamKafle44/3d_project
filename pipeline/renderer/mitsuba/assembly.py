@@ -83,15 +83,13 @@ class SceneAssemblyMixin:
                 "sampler": {"type": "independent", "sample_count": self._spp},
             },
             "environment": {
-                "type": "constant",
-                "radiance": {
-                    "type": "rgb",
-                    "value": [
-                        0.0 if lighting_only else
-                        math.pi * float(config.AMBIENT_LIGHT["intensity"]) * float(component)
-                        for component in config.AMBIENT_LIGHT["color"]
-                    ],
-                },
+                "type": "envmap",
+                "filename": self._sky_texture_path,
+                # Mitsuba's envmap emitter takes a scalar scale.
+                "scale": (
+                    0.0 if lighting_only
+                    else math.pi * float(config.AMBIENT_LIGHT["intensity"])
+                ),
             },
             "street_light": {
                 "type": "point",

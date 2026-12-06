@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import numpy as np
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Dict, Optional, Tuple
 
@@ -38,6 +39,9 @@ class MitsubaScene(
         self._shape_texture_paths: Dict[str, str] = {}
         self._texture_attack_assets: list[dict] = []
         self._background_path: Optional[str] = None
+        self._sky_texture_path = str(
+            Path(__file__).resolve().parents[2] / config.SKY_TEXTURE_PATH
+        )
         self._background_dir: Optional[TemporaryDirectory] = None
         self._background_shapes: Optional[dict] = None
         self._subject_lower: Optional[np.ndarray] = None

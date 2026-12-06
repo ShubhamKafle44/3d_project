@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Dict, Optional
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -34,6 +35,11 @@ class PyTorch3DScene(
         self.parts: Dict[str, Meshes] = {}
         self.background: Optional[Meshes] = None
         self._background_is_textured = False
+        from PIL import Image
+        sky_path = Path(__file__).resolve().parents[2] / config.SKY_TEXTURE_PATH
+        self._sky_texture = torch.from_numpy(
+            np.asarray(Image.open(sky_path).convert("RGB"), dtype=np.float32) / 255.0
+        ).to(self.device)
         self._subject_lower: Optional[np.ndarray] = None
         self._subject_upper: Optional[np.ndarray] = None
         self._background_face_lower: Optional[np.ndarray] = None

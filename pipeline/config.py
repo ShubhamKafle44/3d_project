@@ -23,6 +23,7 @@ DETECTOR_CONFIDENCE_THRESHOLD = 0.05
 
 # Optional background/scene geometry (room, floor, props). None = plain background.
 BACKGROUND_PATH = "assets/3D_ENVIRONMENTS/studio/environment.obj"
+SKY_TEXTURE_PATH = "assets/3D_ENVIRONMENTS/sky/sky.png"
 
 
 

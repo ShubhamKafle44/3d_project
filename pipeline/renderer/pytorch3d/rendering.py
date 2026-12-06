@@ -149,18 +149,32 @@ class SceneRenderingMixin:
         # 9. Render
         # ============================================================
         foreground = render_with_fixture_lights(scene_mesh)
+        sky = torch.nn.functional.interpolate(
+            self._sky_texture.permute(2, 0, 1).unsqueeze(0),
+            size=(self.image_size, self.image_size),
+            mode="bilinear",
+            align_corners=False,
+        ).permute(0, 2, 3, 1)
         if self.background is not None and self._background_is_textured:
             background = render_with_fixture_lights(self.background)
+            background_alpha = (background[..., 3:4] > 0).to(background.dtype)
+            background_rgb = (
+                background[..., :3] * background_alpha
+                + sky * (1 - background_alpha)
+            )
             # SoftPhong's alpha can be fractional at a face even with no
             # intended transparency.  Use a hard rasterized silhouette for
             # compositing so the road texture cannot show through the human.
             alpha = (foreground[..., 3:4] > 0).to(foreground.dtype)
             images = torch.cat(
-                (foreground[..., :3] * alpha + background[..., :3] * (1 - alpha), alpha),
+                (foreground[..., :3] * alpha + background_rgb * (1 - alpha), alpha),
                 dim=-1,
             )
         else:
-            images = foreground
+            alpha = (foreground[..., 3:4] > 0).to(foreground.dtype)
+            images = torch.cat(
+                (foreground[..., :3] * alpha + sky * (1 - alpha), alpha), dim=-1
+            )
 
         img = images[0, ..., :3].clamp(0.0, 1.0)
 
