@@ -42,15 +42,15 @@ TEXTURE_ORIGINAL_PENALTY_WEIGHT = 10.0
 MITSUBA_VARIANT = "cuda_ad_rgb"
 
 CAMERA = {
-    "distance": 8.5,
-    "elevation": 10.0,
-    "azimuth": -25.0,
+    "distance": 14,
+    "elevation": 8.0,
+    "azimuth": 0.0,
     "target": (0.0, 0.9, 0.0),
-    "fov": 45.0,
+    "fov": 30.0,
 }
 # Extra framing around the subject when the camera auto-fits a model.
-CAMERA_FRAME_MARGIN = 2.5
-
+CAMERA_FRAME_MARGIN = 3.0
+      
 LIGHT = {
     "intensity": 30.0,
     "position": (-2.0, 4.2, 5.0),
@@ -65,7 +65,7 @@ FILL_LIGHT = {
 
 # Uniform, direction-independent illumination, separate from the point lights.
 AMBIENT_LIGHT = {
-    "intensity": 0.25,
+    "intensity": 0.8,
     "color": (1.0, 1.0, 1.0),
 }
 

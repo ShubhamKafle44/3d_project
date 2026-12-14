@@ -188,7 +188,7 @@ class AssetLoadingMixin:
         materials = read_materials(obj_path)
         shapes = {}
         for index, (material, mesh_path) in enumerate(split_materials(obj_path, materials, temp_dir)):
-            shapes[f"background_{index}"] = {
+            shape = {
                 "type": "obj",
                 "filename": str(mesh_path),
                 "face_normals": True,
@@ -198,5 +198,12 @@ class AssetLoadingMixin:
                     else {"type": "diffuse", "reflectance": {"type": "rgb", "value": [0.5] * 3}}
                 ),
             }
+            emission = materials.get(material, {}).get("emission", [0.0, 0.0, 0.0])
+            if any(value > 0.0 for value in emission):
+                shape["emitter"] = {
+                    "type": "area",
+                    "radiance": {"type": "rgb", "value": emission},
+                }
+            shapes[f"background_{index}"] = shape
         self._background_shapes = shapes
 

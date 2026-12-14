@@ -78,11 +78,11 @@ def main():
     texture_attack_target = "shirt"
 
     #DEFINE MODELS
-    model = "Human"
-    environment = "road"
+    model = "car"
+    environment = "street"
 
     #CLASSIFIER
-    detector_target = "person"
+    detector_target = "car"
 
 
     success_threshold = config.SEARCH["success_threshold"]

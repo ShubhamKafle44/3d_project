@@ -45,7 +45,7 @@ def read_materials(obj_path: Path) -> dict:
                 current = rest.strip()
                 materials[current] = {
                     "kd": None, "alpha": None, "opacity": 1.0,
-                    "color": [0.8, 0.8, 0.8],
+                    "color": [0.8, 0.8, 0.8], "emission": [0.0, 0.0, 0.0],
                 }
             elif key == "map_Kd" and current:
                 materials[current]["kd"] = resolve(rest, obj_path.parent)
@@ -56,6 +56,13 @@ def read_materials(obj_path: Path) -> dict:
                     materials[current]["color"] = [
                         max(0.0, min(1.0, float(value))) for value in rest.split()[:3]
                     ]
+                except ValueError:
+                    pass
+            elif key == "Ke" and current:
+                try:
+                    values = [max(0.0, float(value)) for value in rest.split()[:3]]
+                    if len(values) == 3:
+                        materials[current]["emission"] = values
                 except ValueError:
                     pass
             elif key in {"d", "Tr"} and current:
