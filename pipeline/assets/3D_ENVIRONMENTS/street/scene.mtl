@@ -219,7 +219,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 3
-map_Kd C:/Users/shubh/3d_project/pipeline/assets/3D_ENVIRONMENTS/road/Image_15_001.png
+map_Kd ../road/Image_15_001.png
 
 newmtl Material.028
 Ns 250.000000
