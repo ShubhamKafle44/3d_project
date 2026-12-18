@@ -20,6 +20,8 @@ DETECTOR_INPUT_SIZES = {
     "yoloe-26s-seg": 640,
 }
 DETECTOR_CONFIDENCE_THRESHOLD = 0.05
+# Draw detector predictions on saved render images when enabled.
+SHOW_BOUNDING_BOX = True
 
 # Optional background/scene geometry (room, floor, props). None = plain background.
 BACKGROUND_PATH = "assets/3D_ENVIRONMENTS/studio/environment.obj"
@@ -80,7 +82,7 @@ DEFAULT_MATERIAL_COLORS = {
 # Adversarial search
 # --------------------------------------------------------------------------
 SEARCH = {
-    "epochs": 10,
+    "epochs": 500,
     "success_threshold": 0.05,      
     "gradient_learning_rate": 1.0,
     "gradient_validate_every": 1,

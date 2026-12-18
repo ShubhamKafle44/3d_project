@@ -13,8 +13,8 @@ from scene_setup import  build_scene_layout
 from search import (
     PROPERTIES,
     run_gradient_descent,
-    save_image,
 )
+from search.artifacts import save_detection_image
 
 
 def _safe_name(value):
@@ -78,11 +78,11 @@ def main():
     texture_attack_target = "shirt"
 
     #DEFINE MODELS
-    model = "car"
-    environment = "street"
+    model = "Human"
+    environment = "road"
 
     #CLASSIFIER
-    detector_target = "car"
+    detector_target = "person"
 
 
     success_threshold = config.SEARCH["success_threshold"]
@@ -161,7 +161,10 @@ def main():
         print("ERROR: Initial render failed.")
         return
 
-    save_image(initial_img, str(out_dir / f"{run_name}_initial_render.png"))
+    initial_detections = classifier.classify(initial_img).get("detections", [])
+    save_detection_image(
+        initial_img, str(out_dir / f"{run_name}_initial_render.png"), initial_detections
+    )
 
 
     # Prepare the texture attack only after saving the original baseline render.
@@ -199,7 +202,8 @@ def main():
         f"{renderer}_{property.lower()}.png"
     )
 
-    save_image(result.best_image, str(output_path))
+    best_detections = classifier.classify(result.best_image).get("detections", [])
+    save_detection_image(result.best_image, str(output_path), best_detections)
     if property == "TEXTURE" and hasattr(scene, "save_texture_images"):
         texture_paths = scene.save_texture_images(
             str(out_dir / "optimized_textures"), result.best_property_value

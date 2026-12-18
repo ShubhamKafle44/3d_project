@@ -9,6 +9,7 @@ import torch
 
 import numpy as np
 from PIL import Image, ImageDraw
+import config
 
 
 def create_optimization_workbook(metrics_csv: Optional[str]) -> Optional[Path]:
@@ -101,6 +102,27 @@ def _compact_tensor(value: torch.Tensor):
 
 def save_image(img: np.ndarray, path: str) -> None:
     Image.fromarray(img.astype(np.uint8)).save(path)
+
+
+def save_detection_image(img: np.ndarray, path: str, detections=()) -> None:
+    """Save a render, optionally overlaying the detector's predicted boxes."""
+    image = Image.fromarray(img.astype(np.uint8)).convert("RGB")
+    if config.SHOW_BOUNDING_BOX:
+        draw = ImageDraw.Draw(image)
+        width, height = image.size
+        for detection in detections:
+            box = detection.get("box")
+            if not box or len(box) != 4:
+                continue
+            x1, y1, x2, y2 = box
+            x1, x2 = sorted((max(0, min(width - 1, int(round(x1)))), max(0, min(width - 1, int(round(x2))))))
+            y1, y2 = sorted((max(0, min(height - 1, int(round(y1)))), max(0, min(height - 1, int(round(y2))))))
+            draw.rectangle((x1, y1, x2, y2), outline="red", width=max(2, width // 320))
+            label = detection.get("label", "object")
+            confidence = detection.get("confidence")
+            text = f"{label} {confidence:.2f}" if confidence is not None else str(label)
+            draw.text((x1 + 2, max(0, y1 - 12)), text, fill="red")
+    image.save(path)
 
 
 def save_loss_plot(losses: list[float], path: str) -> None:

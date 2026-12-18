@@ -8,7 +8,7 @@ import config
 from renderer import DifferentiableScene
 from .artifacts import (
     append_metrics_row, append_optimization_record, create_optimization_workbook,
-    initialize_metrics_file, save_image, save_loss_plot,
+    initialize_metrics_file, save_detection_image, save_loss_plot,
 )
 from .constraints import enforce_scene_constraints
 from .optimization import apply_parameter_bounds, take_gradient_step
@@ -32,11 +32,12 @@ def _save_initial_observation(
     image, property_name: str, value, probability: float,
     snapshot_dir: Optional[str], metrics_csv: Optional[str], snapshot_prefix: str,
     highest_class: str = "", highest_class_probability: Optional[float] = None,
+    detections=(),
 ) -> str:
     snapshot_name = ""
     if snapshot_dir is not None:
         snapshot_name = f"{snapshot_prefix}_step_00000.png" if snapshot_prefix else "step_00000.png"
-        save_image(image, str(Path(snapshot_dir) / snapshot_name))
+        save_detection_image(image, str(Path(snapshot_dir) / snapshot_name), detections)
     append_metrics_row(
         metrics_csv, 0, format_property(property_name, value), probability,
         snapshot_name, highest_class, highest_class_probability,
@@ -130,6 +131,7 @@ def run_gradient_descent(
         snapshot_dir, metrics_csv, snapshot_prefix,
         top_detection["label"] if top_detection else "none",
         top_detection["confidence"] if top_detection else 0.0,
+        detections,
     )
 
     if verbose:
@@ -230,10 +232,6 @@ def run_gradient_descent(
             )
             continue
         snapshot_name = ""
-        if should_snapshot:
-            step_name = f"step_{step:05d}.png"
-            snapshot_name = f"{snapshot_prefix}_{step_name}" if snapshot_prefix else step_name
-            save_image(image, str(Path(snapshot_dir) / snapshot_name))
         result = classifier.classify(image)
         target_prob = result[score_key]
         detections = result.get("detections", [])
@@ -241,6 +239,12 @@ def run_gradient_descent(
             detections, key=lambda detection: detection.get("confidence", 0.0),
             default=None,
         )
+        if should_snapshot:
+            step_name = f"step_{step:05d}.png"
+            snapshot_name = f"{snapshot_prefix}_{step_name}" if snapshot_prefix else step_name
+            save_detection_image(
+                image, str(Path(snapshot_dir) / snapshot_name), detections
+            )
         current_value = get_property(scene, property_name)
         append_optimization_record(
             optimization_workbook, step=step, property_name=property_name,
