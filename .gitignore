@@ -34,6 +34,9 @@ output.png
 *.jpg
 *.jpeg
 
+# Downloaded and local 3D assets
+/pipeline/assets/3D_MODELS/
+/pipeline/assets/3D_ENVIRONMENTS/
 
 # Keep image assets used by OBJ/MTL materials in version control.
 !pipeline/assets/**/*.jpg
@@ -46,6 +49,7 @@ Thumbs.db
 #generated image
 
 generated_image/
+/pipeline/background_test/render.png
 downloads/
 /pipeline/outputs/*
 /pipeline/outputs/search-*.log

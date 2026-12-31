@@ -15,7 +15,7 @@ class SceneRenderingMixin:
     # ---- render -------------------------------------------------------
     def render(self) -> Optional[np.ndarray]:
         """Render an 8-bit RGB image for display, returning None on failure."""
-        if not self._part_paths:
+        if not self._part_paths and not self._background_shapes:
             return None
         try:
             if getattr(self, "position_parameter", None) is not None:
