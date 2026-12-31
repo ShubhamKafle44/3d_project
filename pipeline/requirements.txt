@@ -9,7 +9,7 @@ python-dotenv>=1.0
 trimesh>=4.0
 
 # Mitsuba backend (installable via pip, CPU-ready out of the box)
-mitsuba>=3.5
+mitsuba==3.9.1
 
 # PyTorch3D backend - NOT pip-installable as a universal wheel.
 # Install per your torch/CUDA version, e.g.:

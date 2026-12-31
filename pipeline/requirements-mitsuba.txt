@@ -14,4 +14,4 @@ paramiko>=3.4
 python-dotenv>=1.0
 
 # Mitsuba 3 includes Dr.Jit as a dependency.
-mitsuba>=3.5
+mitsuba==3.9.1
